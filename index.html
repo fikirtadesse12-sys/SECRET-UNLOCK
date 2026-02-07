@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    #secret {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: brown;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Secret CODE</h1>
+  <input type="text" id="calcInput" placeholder="Enter expression">
+  <button onclick="calculate()">=</button>
+  <p id="result"></p>
+
+  <div id="secret">
+    <h2>Secret Unlocked!</h2>
+    <p>You found the hidden content 🎉</p>
+    <!-- Example: link to a file -->
+    <p>Malela is a 10‑year‑old boy who has discovered a world of wonder in coding. He spends long afternoons tinkering with HTML, CSS, and JavaScript, turning simple ideas into projects that feel magical to him. His heart races with excitement when he sees his calculator or photo gallery come to life on the screen, proof that his imagination can shape reality. Yet, beneath his joy, there’s a quiet longing—he wishes he had a school friend who shared his passion, someone who could understand the thrill of solving problems through code. Most of his classmates don’t quite get it, and sometimes that makes him feel a mostly alone. Still, Malela refuses to let that stop him; he shares his projects with pride, hoping one day someone will see the beauty he sees. His teachers admire his creativity and encourage him to keep exploring, reminding him that his talent is rare and precious. Coding, for Malela, is more than just a hobby—it’s a way to dream, to build, and to express himself. Every line of code feels like a step toward the future he envisions. With determination and imagination, he’s proving that even at ten years old, he can carry the spark of innovation.code is a puzzle</p>
+  </div>
+
+  <script>
+    function calculate() {
+      const input = document.getElementById("calcInput").value;
+      const resultBox = document.getElementById("result");
+
+      try {
+        const result = eval(input); // simple calculator
+        resultBox.textContent = "Result: " + result;
+
+        // Check for secret code
+        if (input === "12345") {
+          document.getElementById("secret").style.display = "block";
+        }
+      } catch {
+        resultBox.textContent = "Error!";
+      }
+    }
+  </script>
+</body>
+</html>
